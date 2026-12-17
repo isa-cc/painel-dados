@@ -102,7 +102,7 @@ function App() {
       <div style={{ width: "100%", height: 420, marginTop: 24 }}>
         <ResponsiveContainer>
           <BarChart data={visiveis}>
-            <XAxis dataKey="sigla" />
+            <XAxis dataKey="sigla" interval={0} tick={{ fontSize: 12 }} />
             <YAxis tickFormatter={(v) => (v / 1000000).toFixed(0) + " mi"} />
             <Tooltip
               formatter={(v) => v.toLocaleString("pt-BR") + " pessoas"}
