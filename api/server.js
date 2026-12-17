@@ -7,7 +7,7 @@ const app=express();
 app.use(cors());
 
 //lê o json gerado pelo script python
-const caminho=path.join(__dirname,"..","coleta-python","populacao_estados.json");
+const caminho = path.join(__dirname, "dados", "populacao_estados.json");
 const estados=JSON.parse(fs.readFileSync(caminho,"utf-8"));
 
 //GET/estados ou /estados?regiao=Nordeste
@@ -28,7 +28,7 @@ app.get("/resumo",(req,res)=>{
     res.json(porRegiao)
 });
 
-const PORTA= process.env.PORT || 3000;
+const PORTA = process.env.PORT || 3000;
 app.listen(PORTA,()=>{
     console.log(`API rodando em http://localhost:${PORTA}`);
 });
