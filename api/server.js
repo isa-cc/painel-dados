@@ -29,6 +29,14 @@ app.get("/resumo",(req,res)=>{
 });
 
 const PORTA = process.env.PORT || 3000;
+
+app.get("/", (req, res) => {
+  res.json({
+    mensagem: "API do painel de população dos estados",
+    rotas: ["/estados", "/estados?regiao=Nordeste", "/resumo"],
+  });
+});
+
 app.listen(PORTA,()=>{
     console.log(`API rodando em http://localhost:${PORTA}`);
 });
