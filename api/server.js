@@ -28,7 +28,7 @@ app.get("/resumo",(req,res)=>{
     res.json(porRegiao)
 });
 
-const PORTA=3000;
+const PORTA= process.env.PORT || 3000;
 app.listen(PORTA,()=>{
     console.log(`API rodando em http://localhost:${PORTA}`);
 });
