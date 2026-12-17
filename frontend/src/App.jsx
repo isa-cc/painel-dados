@@ -20,6 +20,7 @@ function App() {
   const [busca, setBusca] = useState("");
   const [ordem, setOrdem] = useState("populacao");
   const [erro, setErro] = useState(null);
+  const [resumo, setResumo] = useState([]);
 
   useEffect(() => {
     const url = regiao
@@ -35,9 +36,22 @@ function App() {
       .catch(() => setErro("Não consegui acessar a API."));
   }, [regiao]);
 
+  useEffect(() => {
+    fetch(`${API}/resumo`)
+      .then((r) => r.json())
+      .then((obj) => {
+        // transforma {Sudeste: 90000000, ...} em [{nome, populacao}, ...]
+        const lista = Object.entries(obj)
+          .map(([nome, populacao]) => ({ nome, populacao }))
+          .sort((a, b) => b.populacao - a.populacao);
+        setResumo(lista);
+      })
+      .catch(() => { });
+  }, []);
+
   const regioes = ["Norte", "Nordeste", "Centro-Oeste", "Sudeste", "Sul"];
 
-    // lista que aparece no gráfico: filtra pela busca e depois ordena
+  // lista que aparece no gráfico: filtra pela busca e depois ordena
   const termo = normalizar(busca.trim());
 
   // 0 = nome idêntico, 1 = começa com o texto, 2 = apenas contém
@@ -96,9 +110,10 @@ function App() {
         </label>
       </div>
 
+
       {erro && <p style={{ color: "crimson" }}>{erro}</p>}
       {!erro && visiveis.length === 0 && <p>Nenhum estado encontrado.</p>}
-
+      <h2 style={{ marginTop: 40 }}>População por estado</h2>
       <div style={{ width: "100%", height: 420, marginTop: 24 }}>
         <ResponsiveContainer>
           <BarChart data={visiveis}>
@@ -112,6 +127,20 @@ function App() {
               }}
             />
             <Bar dataKey="populacao" fill="#4f46e5" />
+          </BarChart>
+        </ResponsiveContainer>
+      </div>
+
+      <h2 style={{ marginTop: 40 }}>População por região</h2>
+      <div style={{ width: "100%", height: 320 }}>
+        <ResponsiveContainer>
+          <BarChart data={resumo}>
+            <XAxis dataKey="nome" />
+            <YAxis tickFormatter={(v) => (v / 1000000).toFixed(0) + " mi"} />
+            <Tooltip
+              formatter={(v) => v.toLocaleString("pt-BR") + " pessoas"}
+            />
+            <Bar dataKey="populacao" fill="#0d9488" />
           </BarChart>
         </ResponsiveContainer>
       </div>
