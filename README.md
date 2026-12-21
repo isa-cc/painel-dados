@@ -4,8 +4,11 @@ Painel web que mostra a população estimada dos 27 estados do Brasil em um grá
 
 O projeto foi feito para praticar um fluxo completo de dados: coleta e limpeza em Python, uma API em Node.js e uma interface em React.
 
-![Visão geral do painel](docs/painel-geral.png)
-![Filtro por região](docs/painel-regiao.png)
+![Visão geral do painel](docs/população-geral-estados.png)
+![Filtro por região](docs/população-regiao.png)
+
+**Veja funcionando:** https://painel-dados-beta.vercel.app/
+ps: a abertura pode demorar, devido a gratuidade do plano de publicação 
 
 ## Como funciona
 
@@ -26,6 +29,9 @@ API do IBGE → Python (coleta e limpeza) → JSON → API Node.js → React (gr
 - **React** (com Vite): `recharts`
 - **Ferramentas**: Git e GitHub, `concurrently`
 - **Fonte dos dados**: [API de dados agregados do IBGE](https://servicodados.ibge.gov.br/api/docs) (população residente estimada)
+- **Render**
+- **Vercel**
+
 
 ## Como rodar localmente
 
@@ -85,6 +91,7 @@ cd frontend && npm run dev
 
 ## Próximos passos
 
-- [ ] Caixa de busca por nome de estado
-- [ ] Gráfico de população por região (usando a rota `/resumo`)
-- [ ] Publicação online (API e interface)
+x -> "Já feitos"
+- [x] Caixa de busca por nome de estado
+- [x] Gráfico de população por região (usando a rota `/resumo`)
+- [x] Publicação online (API e interface)
