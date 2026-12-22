@@ -91,7 +91,7 @@ cd frontend && npm run dev
 
 ## Próximos passos
 
-x -> "Já feitos"
+
 - [x] Caixa de busca por nome de estado
 - [x] Gráfico de população por região (usando a rota `/resumo`)
 - [x] Publicação online (API e interface)
